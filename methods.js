@@ -1,154 +1,108 @@
-let laptop = {
-    brand :"Dell",
-    price : 45000,
-    ram : "16gb",
-    storage : "512gb",
+// 1. Object and method
+const laptop = {
+  brand: "Dell",
+  price: 45000,
+  ram: "16gb",
+  storage: "512gb",
 
-    getlaptop : function(){
-        console.log("Hii");
-        return "hello World"
-    }
-}
-laptop.getlaptop()
+  getLaptop() {
+    console.log("Hii");
+    return "hello World";
+  },
+};
 
-const name = "cnn"
-console.log(name.toUpperCase());
+console.log(laptop.getLaptop());
 
-let nam1 = "WWER"
-console.log(nam1.toLowerCase());
+// 2. String methods
+const channelName = "cnn";
+console.log(channelName.toUpperCase());
 
-let str = "I have been working"
-console.log(str.includes("have"));
-console.log(str.includes("wwer"));
+const leagueName = "WWER";
+console.log(leagueName.toLowerCase());
 
-let slice1 = "I have a car with keys on it"
-console.log(slice1.slice(1,5));
+const statusText = "I have been working";
+console.log(statusText.includes("have")); // true
+console.log(statusText.includes("wwer")); // false
 
+const sentence = "I have a car with keys on it";
+console.log(sentence.slice(1, 5)); // " hav"
+console.log(sentence.slice(2, 6)); // "have"
+
+// 3. Array methods and chaining
 const numbers = [10, 20, 30];
-
-numbers.forEach(function(num) {
-    console.log(num);
-});
-/*output 
-10
-20
-30*/
+numbers.forEach((num) => console.log(num));
 
 const person = {
-    name: "Shashi",
-    age: 21,
+  name: "Shashi",
+  age: 21,
 
-    introduce() {
-        console.log(`My name is ${this.name}`);
-        console.log(`I am ${this.age} years old`);
-    }
+  introduce() {
+    console.log(`My name is ${this.name}`);
+    console.log(`I am ${this.age} years old`);
+  },
 };
 
 person.introduce();
 
-// 1. Arrow Functions (A shorter way to write functions)
-// Notice how clean the syntax is compared to regular functions.
-
-const multiply = (a, b) => {
-    return a * b;
-};
-console.log("Multiplication:", multiply(5, 4));
-
-// If the function only returns a value, you can write it in a single line (implicit return):
+const multiply = (a, b) => a * b;
 const add = (a, b) => a + b;
+console.log("Multiplication:", multiply(5, 4));
 console.log("Addition:", add(10, 20));
 
-
-// 2. Array.map() - Transforms every element in an array and returns a NEW array
 const prices = [100, 200, 300];
+const discountedPrices = prices.map((price) => price - 10);
+console.log("Discounted Prices:", discountedPrices);
 
-const discountedPrices = prices.map(price => price - 10); // Subtract 10 from each
-console.log("Discounted Prices:", discountedPrices); 
-// Output: [90, 190, 290]
-
-
-// 3. Array.filter() - Creates a new array with elements that pass a condition
 const ages = [15, 22, 18, 30, 12];
+const adults = ages.filter((age) => age >= 18);
+console.log("Adults:", adults);
 
-const adults = ages.filter(age => age >= 18);
-console.log("Adults:", adults); 
-// Output: [22, 18, 30]
-
-
-// 4. Combining Objects with Array Methods
 const users = [
-    { name: "Rahul", active: true },
-    { name: "Anita", active: false },
-    { name: "Kiran", active: true }
+  { name: "Rahul", active: true },
+  { name: "Anita", active: false },
+  { name: "Kiran", active: true },
 ];
 
-// Get only the names of active users
 const activeUserNames = users
-    .filter(user => user.active)          // Step 1: Keep only active users
-    .map(user => user.name);             // Step 2: Extract just their names
+  .filter((user) => user.active)
+  .map((user) => user.name);
 
-console.log("Active User Names:", activeUserNames); 
-// Output: ["Rahul", "Kiran"]
+console.log("Active User Names:", activeUserNames);
 
-
-// 1. Understanding Asynchronicity with setTimeout
-// JavaScript is normally synchronous (executes line by line). 
-// setTimeout is asynchronous – it runs in the background.
-
+// 4. Asynchronous JavaScript: setTimeout, Promises, and async/await
 console.log("Start");
 
 setTimeout(() => {
-    console.log("This prints after 2 seconds");
+  console.log("This prints after 2 seconds");
 }, 2000);
 
 console.log("End");
-/* Output:
-   Start
-   End
-   This prints after 2 seconds
-*/
 
-
-// 2. Promises (Representing a future value: Success or Failure)
-const fetchUserData = new Promise((resolve, reject) => {
-    let success = true; // Change to false to test failure
-
+const fetchUserData = (shouldSucceed = true) =>
+  new Promise((resolve, reject) => {
     setTimeout(() => {
-        if (success) {
-            resolve({ userId: 101, username: "Shashi_Dev" });
-        } else {
-            reject("Error: Failed to fetch user data.");
-        }
+      if (shouldSucceed) {
+        resolve({ userId: 101, username: "Shashi_Dev" });
+      } else {
+        reject(new Error("Failed to fetch user data."));
+      }
     }, 1500);
-});
+  });
 
-// Consuming a Promise using .then() and .catch()
-fetchUserData
-    .then((data) => {
-        console.log("Success:", data);
-    })
-    .catch((error) => {
-        console.log("Failed:", error);
-    });
-
-
-// 3. Async / Await (A cleaner, modern way to handle Promises)
-// 'async' makes a function return a Promise.
-// 'await' pauses the function execution until the Promise resolves.
+fetchUserData(true)
+  .then((data) => console.log("Success:", data))
+  .catch((error) => console.error("Failed:", error.message));
 
 const getUserProfile = async () => {
-    try {
-        console.log("Fetching profile...");
-        
-        // Wait for the promise to resolve
-        const result = await fetchUserData;
-        
-        console.log("Profile loaded successfully:", result);
-    } catch (err) {
-        console.log("Caught an error:", err);
-    } finally {
-        console.log("Process finished.");
-    }
+  try {
+    console.log("Fetching profile...");
+    const result = await fetchUserData(true);
+    console.log("Profile loaded successfully:", result);
+  } catch (err) {
+    console.error("Caught an error:", err.message);
+  } finally {
+    console.log("Process finished.");
+  }
 };
 
 getUserProfile();
