@@ -1,123 +1,76 @@
-//defining function
-function greet(){
-    return "hello world" 
-    //multiple return statements are not reachable
-}
-//calling function
-greet()
+const greet = () => "hello world";
+console.log(greet());
 
-let str = greet()
-console.log(str)
+const formatUser = (user) => `varr ${user}`;
+const user = "NNN";
+console.log(formatUser(user));
 
-function g1(user){
-    return `varr ${user}` 
-}
-let user = "NNN"
-let str1 = g1(user)
-console.log(str1)
+const add = (n1, n2) => n1 + n2;
+const sum = add(4, 5);
+console.log(sum);
+console.log(add);
 
-//expression
-//expression --> Evaluate --> Assign
+const greetWelcome = () => "Hello, Welcome to JS";
+console.log(greetWelcome());
 
+const evenOrOdd = (num) => {
+  if (!Number.isInteger(num)) {
+    console.log("Not an integer");
+    return;
+  }
+  console.log(num % 2 === 0 ? "Even" : "Odd");
+};
+evenOrOdd(4);
 
-//function expression
-let add = function(n1, n2){
-            return n1+n2
-        }
-let res = add(4,5)
-console.log(res)
-console.log(add)
+const largest = (a, b, c) => {
+  if (a >= b && a >= c) {
+    console.log(a);
+  } else if (b >= a && b >= c) {
+    console.log(b);
+  } else {
+    console.log(c);
+  }
+};
+largest(12, 33, 14);
 
+const factorial = (n) => {
+  if (!Number.isInteger(n) || n < 0) {
+    throw new RangeError("Factorial is defined for non-negative integers.");
+  }
+  let result = 1;
+  for (let i = 2; i <= n; i++) {
+    result *= i;
+  }
+  return result;
+};
+console.log(factorial(8));
 
-function greet1(){
-    return "Hello, Welcome to JS"
-}
-let g2 = greet1()
-console.log(g2)
-
-function evenOrOdd(num){
-    if(num % 2 == 0){
-        console.log("Even")
-    }else{
-        console.log("Odd")
+const VOWELS = new Set(["a", "e", "i", "o", "u"]);
+const countVowels = (str) => {
+  let count = 0;
+  for (const ch of str.toLowerCase()) {
+    if (VOWELS.has(ch)) {
+      count++;
     }
-}
-evenOrOdd(4)
-
-function largest(a,b,c){
-    if(a>b && b>c){
-        console.log(a)
-    } else if(b>c && b>a){
-        console.log(b)
-    }else{
-        console.log(c)
-    }
-}
-largest(12,33,14)
-
-function factorial(n){
-    let res1 = 1
-    for(let i = 1;i<=n;i++){
-        res1 = res1 * i
-    }
-    return res1
-}
-console.log(factorial(8))
-
-function countVowels(str) {
-    let count = 0;
-
-    for (let i = 0; i < str.length; i++) {
-        if (
-            str[i] === "a" ||
-            str[i] === "e" ||
-            str[i] === "i" ||
-            str[i] === "o" ||
-            str[i] === "u"
-        ) {
-            count++;
-        }
-    }
-
-    return count;
-}
-
+  }
+  return count;
+};
 console.log(countVowels("howling"));
 
-function reverse(str){
-    let rev = ""
-    for(let i=str.length - 1;i >= 0;i--){
-        rev = rev+str[i]
-    }
-    return rev
-}
+const reverseString = (str) => str.split("").reverse().join("");
+console.log(reverseString("Belloo"));
 
-console.log(reverse("Belloo"))
+const isPalindrome = (str) => {
+  const normalized = str.toLowerCase();
+  return normalized === reverseString(normalized);
+};
+console.log(isPalindrome("madam"));
 
-function palin(str){
-    let rev = ""
-    for(let i=str.length - 1;i >= 0;i--){
-        rev = rev+str[i]
-    }
-    return str == rev
-}
-console.log(palin("madam"))
+const greetByName = (name) => {
+  console.log(`Hello ${name}`);
+};
+greetByName("bello");
 
-//Function with parameters 
-function greet22l(name) {
-  console.log("Hello " + name);
-}
-
-greet2("bello");
-
-function createStudent(name, age, course) {
-  return {
-    name: name,
-    age: age,
-    course: course
-  };
-}
-
-let student1 = createStudent("Hanu", 20, "CSE");
-
+const createStudent = (name, age, course) => ({ name, age, course });
+const student1 = createStudent("Hanu", 20, "CSE");
 console.log(student1);
