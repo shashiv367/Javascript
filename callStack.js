@@ -1,13 +1,12 @@
 // ========================================
-// JAVASCRIPT CALL STACK
+// JAVASCRIPT CALL STACK & EVENT LOOP
 // ========================================
 
+console.log("===== NESTED CALL & RETURN FLOW =====");
 console.log("Program Started");
 
-function first() {
-    console.log("Inside first()");
-    second();
-    console.log("Back to first()");
+function third() {
+    console.log("Inside third()");
 }
 
 function second() {
@@ -16,17 +15,17 @@ function second() {
     console.log("Back to second()");
 }
 
-function third() {
-    console.log("Inside third()");
+function first() {
+    console.log("Inside first()");
+    second();
+    console.log("Back to first()");
 }
 
 first();
-
 console.log("Program Finished");
 
 
-console.log("===== EXAMPLE 8: DEEP CALL STACK =====");
-
+console.log("===== EXAMPLE 8: DEEP CALL CHAIN =====");
 function A() {
     console.log("A");
 }
@@ -44,77 +43,52 @@ function C() {
 C();
 
 
-console.log("===== EXAMPLE 10 =====");
-
-function start() {
-    console.log("Start");
-    middle();
-    console.log("End");
-}
-
-function middle() {
-    console.log("Middle Start");
-    finish();
-    console.log("Middle End");
-}
-
-function finish() {
-    console.log("Finish");
-}
-
-start();
-
-console.log("Program Complete");
-
-
-console.log("===== EXAMPLE 9: RECURSION =====");
-
+console.log("===== EXAMPLE 9: RECURSION (SAFE BASE CASE) =====");
 function factorial(n) {
-    if (n === 1) {
+    if (!Number.isInteger(n) || n < 0) {
+        throw new RangeError("factorial() expects a non-negative integer");
+    }
+    if (n === 0 || n === 1) {
         return 1;
     }
     return n * factorial(n - 1);
 }
 
-console.log(factorial(4));
+console.log("4! =", factorial(4)); // 24
 
 
-// ========================================
-// ADDITIONAL BRIEF CONCEPTS
-// ========================================
-
-console.log("===== EXAMPLE 11: MAXIMUM CALL STACK SIZE EXCEEDED (STACK OVERFLOW) =====");
-// Infinite recursion pushes frames onto the stack without popping until memory limit is hit.
+console.log("===== EXAMPLE 11: STACK OVERFLOW (CAUGHT SAFELY) =====");
 function blowStack() {
-    // blowStack(); // Uncommenting this line will throw: RangeError: Maximum call stack size exceeded
+    return blowStack();
 }
-blowStack();
+
+try {
+    blowStack();
+} catch (err) {
+    console.log("Caught expected error:", err.name, "-", err.message);
+}
 
 
-console.log("===== EXAMPLE 12: ASYNCHRONOUS CALLBACKS (MACROTASK QUEUE) =====");
-// Callbacks bypass immediate execution on the stack and wait until the stack clears.
+console.log("===== EXAMPLE 12: MACROTASK QUEUE (setTimeout) =====");
 console.log("1. Synchronous Start");
 
 setTimeout(() => {
-    console.log("3. Timeout Callback (Executes after Stack clears)");
+    console.log("3. Timeout Callback (Macrotask)");
 }, 0);
 
 console.log("2. Synchronous End");
 
 
-console.log("===== EXAMPLE 13: PROMISES & MICROTASK QUEUE =====");
-// Microtasks (Promises) run immediately after the current stack clears, BEFORE Macrotasks (setTimeout).
+console.log("===== EXAMPLE 13: MICROTASK QUEUE (Promises) vs MACROTASK =====");
 console.log("1. Stack Start");
 
 setTimeout(() => console.log("4. Macrotask (setTimeout)"), 0);
-
 Promise.resolve().then(() => console.log("3. Microtask (Promise)"));
 
 console.log("2. Stack End");
 
 
-console.log("===== EXAMPLE 14: INSPECTING CALL STACK VIA CONSOLE.TRACE() =====");
-// console.trace() prints the exact snapshot of the execution stack at that frame.
+console.log("===== EXAMPLE 14: CONSOLE.TRACE() =====");
 function levelOne() {
     levelTwo();
 }
