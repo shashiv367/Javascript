@@ -159,3 +159,8 @@ console.log(max);
 let arr33 = [2,3,4];
 
 console.log(arr33.slice(0));
+
+let arr33 = [2, 3, 4];
+
+console.log(arr33.slice(0));
+// [2, 3, 4]
