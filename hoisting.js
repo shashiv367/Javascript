@@ -27,60 +27,6 @@ first();
 console.log("Program finished");
 
 
-// ================================
-// OUTPUT
-// ================================
-//
-// A: undefined
-// B: 10
-// Inside first()
-// Inside second()
-// Inside third()
-// Program finished
-//
-// ================================
-
-
-// CALL STACK:
-//
-// first()
-//    ↓
-// second()
-//    ↓
-// third()
-//
-// third() finishes → removed
-// second() finishes → removed
-// first() finishes → removed
-//
-// ================================
-
-
-// HOISTING:
-//
-// Before execution, JavaScript
-// processes:
-//
-// var number;
-//
-// function first() { ... }
-// function second() { ... }
-// function third() { ... }
-//
-// So this:
-//
-// console.log(number);
-//
-// works and gives:
-//
-// undefined
-//
-// because:
-// var number;
-// has been hoisted, but
-// number = 10;
-// has not executed yet
-
 // ========================================
 // JAVASCRIPT HOISTING - ALL EXAMPLES
 // ========================================
@@ -215,55 +161,19 @@ function start() {
 
 console.log("===== 10. FINAL INTERVIEW EXAMPLE =====");
 
-console.log(first); // undefined
+console.log(firstValue); // undefined
 
-var first = 100;
+var firstValue = 100;
 
 function demo() {
 
-    console.log(first); // undefined
+    console.log(firstValue); // undefined
 
-    var first = 200;
+    var firstValue = 200;
 
-    console.log(first); // 200
+    console.log(firstValue); // 200
 }
 
 demo();
 
-console.log(first); // 100
-
-
-// ========================================
-// IMPORTANT RULES
-// ========================================
-
-/*
-
-var
-→ Hoisted
-→ Initialized with undefined
-→ Can be redeclared
-
-let
-→ Hoisted
-→ Temporal Dead Zone (TDZ)
-→ Cannot be redeclared in same scope
-
-const
-→ Hoisted
-→ Temporal Dead Zone (TDZ)
-→ Cannot be redeclared
-
-function declaration
-→ Hoisted completely
-→ Can be called before declaration
-
-function expression
-→ Depends on var/let/const
-→ Cannot normally be called before assignment
-
-arrow function
-→ Depends on var/let/const
-→ Cannot normally be called before assignment
-
-*/
+console.log(firstValue); // 100
