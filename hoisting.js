@@ -1,12 +1,11 @@
-// ================================
-// HOISTING + CALL STACK
-// ================================
+// ============================================================
+// JAVASCRIPT HOISTING & CALL STACK — CLEAN DEMO
+// ============================================================
 
-console.log("A:", number);
-
-var number = 10;
-
-console.log("B:", number);
+console.log("=== 0. CALL STACK & EXECUTION ORDER ===");
+console.log("A:", stackNumber); // undefined (hoisted var)
+var stackNumber = 10;
+console.log("B:", stackNumber); // 10
 
 function first() {
     console.log("Inside first()");
@@ -23,121 +22,72 @@ function third() {
 }
 
 first();
-
 console.log("Program finished");
 
 
-// ========================================
-// JAVASCRIPT HOISTING - ALL EXAMPLES
-// ========================================
-
-console.log("===== 1. VAR HOISTING =====");
-
+console.log("\n=== 1. VAR HOISTING ===");
 console.log(a); // undefined
 var a = 10;
-
 console.log(a); // 10
 
 
-// ========================================
-
-console.log("===== 2. FUNCTION HOISTING =====");
-
-hello();
+console.log("\n=== 2. FUNCTION DECLARATION HOISTING ===");
+hello(); // Works: full function is hoisted
 
 function hello() {
     console.log("Hello JavaScript");
 }
 
 
-// ========================================
+console.log("\n=== 3. FUNCTION & ARROW EXPRESSIONS ===");
+// helloExpr(); // TypeError: helloExpr is not a function
+// greet();     // TypeError: greet is not a function
 
-console.log("===== 3. VAR INSIDE FUNCTION =====");
-
-var x = 100;
-
-function test() {
-    console.log(x); // undefined
-
-    var x = 200;
-
-    console.log(x); // 200
-}
-
-test();
-
-console.log(x); // 100
-
-
-// ========================================
-
-console.log("===== 4. FUNCTION EXPRESSION =====");
-
-// hello2();
-// This gives TypeError because hello2
-// is undefined before assignment.
-
-var hello2 = function () {
+var helloExpr = function () {
     console.log("Hello from function expression");
 };
-
-hello2();
-
-
-// ========================================
-
-console.log("===== 5. ARROW FUNCTION =====");
-
-// greet();
-// This gives TypeError if called before
-// the assignment.
 
 var greet = () => {
     console.log("Hello from arrow function");
 };
 
+helloExpr();
 greet();
 
 
-// ========================================
-
-console.log("===== 6. REDECLARATION =====");
-
-var number = 10;
-
-var number = 20;
-
-console.log(number); // 20
-
-
-// ========================================
-
-console.log("===== 7. MULTIPLE VAR =====");
-
-console.log(p); // undefined
-console.log(q); // undefined
-
+console.log("\n=== 4. MULTIPLE VAR & REDECLARATION ===");
+console.log(p, q); // undefined undefined
 var p = 50;
 var q = 60;
+console.log(p, q); // 50 60
 
-console.log(p); // 50
-console.log(q); // 60
+var dup = 10;
+var dup = 20;      // Redeclaration allowed with var (avoid in modern JS)
+console.log(dup);  // 20
 
 
-// ========================================
+console.log("\n=== 5. FUNCTION SCOPE & SHADOWING ===");
+var x = 100;
 
-console.log("===== 8. NESTED FUNCTION =====");
+function testShadowing() {
+    console.log("Inside test (before):", x); // undefined (local var shadows global x)
+    var x = 200;
+    console.log("Inside test (after):", x);  // 200
+}
 
+testShadowing();
+console.log("Global x:", x); // 100
+
+
+console.log("\n=== 6. NESTED FUNCTION & LEXICAL SCOPE ===");
 var value = 10;
 
 function outer() {
-
-    console.log(value); // undefined
-
+    console.log("Outer (before):", value); // undefined
     var value = 20;
 
     function inner() {
-        console.log(value); // 20
+        console.log("Inner:", value); // 20 (resolved from outer's scope)
     }
 
     inner();
@@ -146,34 +96,8 @@ function outer() {
 outer();
 
 
-// ========================================
-
-console.log("===== 9. FUNCTION DECLARATION =====");
-
-start();
-
-function start() {
-    console.log("Function can be called before declaration");
-}
-
-
-// ========================================
-
-console.log("===== 10. FINAL INTERVIEW EXAMPLE =====");
-
-console.log(firstValue); // undefined
-
-var firstValue = 100;
-
-function demo() {
-
-    console.log(firstValue); // undefined
-
-    var firstValue = 200;
-
-    console.log(firstValue); // 200
-}
-
-demo();
-
-console.log(firstValue); // 100
+console.log("\n=== 7. LET & CONST (MODERN COMPARISON / TDZ) ===");
+// console.log(modernVar); // ReferenceError: Cannot access 'modernVar' before initialization
+let modernVar = 30;
+const fixedVar = 40;
+console.log(modernVar, fixedVar); // 30 40
