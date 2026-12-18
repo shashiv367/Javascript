@@ -98,3 +98,72 @@ function levelTwo() {
 }
 
 levelOne();
+
+===== NESTED CALL & RETURN FLOW =====
+Program Started
+Inside first()
+Inside second()
+Inside third()
+Back to second()
+Back to first()
+Program Finished
+===== EXAMPLE 8: DEEP CALL CHAIN =====
+C
+B
+A
+===== EXAMPLE 9: RECURSION (SAFE BASE CASE) =====
+4! = 24
+===== EXAMPLE 11: STACK OVERFLOW (CAUGHT SAFELY) =====
+Caught expected error: RangeError - Maximum call stack size exceeded
+===== EXAMPLE 12: MACROTASK QUEUE (setTimeout) =====
+1. Synchronous Start
+2. Synchronous End
+3. Timeout Callback (Macrotask)
+===== EXAMPLE 13: MICROTASK QUEUE (Promises) vs MACROTASK =====
+1. Stack Start
+2. Stack End
+3. Microtask (Promise)
+4. Macrotask (setTimeout)
+===== EXAMPLE 14: CONSOLE.TRACE() =====
+Trace: Current Call Stack Trace
+    at levelTwo (...)
+    at levelOne (...)
+    at ...
+
+console.log("===== EXAMPLE 15: ASYNC/AWAIT & MICROTASK DRAINING =====");
+console.log("1. Script Start");
+
+setTimeout(() => {
+    console.log("6. Macrotask (setTimeout)");
+}, 0);
+
+async function runAsync() {
+    console.log("2. Inside async (before await)");
+    await Promise.resolve(); // Suspends & schedules continuation as a microtask
+    console.log("4. Resumed after await (Microtask)");
+}
+
+runAsync();
+
+queueMicrotask(() => {
+    console.log("5. queueMicrotask callback");
+});
+
+console.log("3. Script End");
+
+
+console.log("===== EXAMPLE 16: MICROTASK CHAINING BEFORE NEXT MACROTASK =====");
+console.log("Start");
+
+setTimeout(() => console.log("Macrotask 1"), 0);
+
+Promise.resolve()
+    .then(() => {
+        console.log("Microtask A");
+        return Promise.resolve();
+    })
+    .then(() => {
+        console.log("Microtask B (runs before Macrotask 1)");
+    });
+
+console.log("End");
