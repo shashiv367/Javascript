@@ -301,3 +301,80 @@ fn();
 
 // Output:
 // 30
+
+// ==========================================
+// Example 11: var vs let trap in loops ⭐⭐⭐
+// ==========================================
+
+console.log("===== EXAMPLE 11 =====");
+
+function varTrap() {
+    for (var i = 1; i <= 3; i++) {
+        setTimeout(function () {
+            console.log("var i:", i);
+        }, 100);
+    }
+}
+
+varTrap();
+// Output:
+// var i: 4
+// var i: 4
+// var i: 4
+// Why? `var` is function-scoped, so all three callbacks share ONE `i` (which ends at 4).
+// Fix: use `let` (block-scoped per iteration) or wrap in an IIFE.
+
+
+// ==========================================
+// Example 12: Memoization (Caching) ⭐⭐
+// ==========================================
+
+console.log("===== EXAMPLE 12 =====");
+
+function createAdderCache() {
+    const cache = {}; // Private cache kept alive by the closure
+
+    return function (n) {
+        if (n in cache) {
+            console.log("From cache:", cache[n]);
+            return cache[n];
+        }
+        const result = n * 10;
+        cache[n] = result;
+        console.log("Computed:", result);
+        return result;
+    };
+}
+
+const fastTenX = createAdderCache();
+
+fastTenX(5); // Computed: 50
+fastTenX(5); // From cache: 50
+
+
+// ==========================================
+// Example 13: Once (Run-only-once guard) ⭐⭐
+// ==========================================
+
+console.log("===== EXAMPLE 13 =====");
+
+function once(fn) {
+    let called = false;
+    let savedResult;
+
+    return function (...args) {
+        if (!called) {
+            called = true;
+            savedResult = fn.apply(this, args);
+        }
+        return savedResult;
+    };
+}
+
+const initApp = once(function (user) {
+    console.log("Initializing for", user);
+    return true;
+});
+
+initApp("Hanumavathi"); // Initializing for Hanumavathi -> true
+initApp("Hanumavathi"); // (skips re-running) -> true
