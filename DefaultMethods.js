@@ -171,3 +171,111 @@ let jsonString = JSON.stringify(data);
 console.log(jsonString); // Output: '{"id":101,"status":"Active"}'
 let parsedData = JSON.parse(jsonString);
 console.log(parsedData.status); // Output: "Active"
+
+// --- MORE STRING & INDEXING METHODS ---
+
+// 29. at() - Supports negative indices on strings AND arrays (cleaner than slice/bracket hacks)
+let word = "JavaScript";
+console.log(word.at(-1)); // Output: "t"
+console.log([10, 20, 30].at(-2)); // Output: 20
+
+// 30. trimStart() & trimEnd() - Trim whitespace from only one side
+let raw = "  hello  ";
+console.log(raw.trimStart()); // Output: "hello  "
+console.log(raw.trimEnd());   // Output: "  hello"
+
+// 31. matchAll() - Returns an iterator of all regex matches (including capture groups)
+let text = "id:1, id:2, id:3";
+let matches = [...text.matchAll(/id:(\d+)/g)].map(m => m[1]);
+console.log(matches); // Output: ["1", "2", "3"]
+
+// 32. localeCompare() - Culture-aware string sorting
+let names = ["Zara", "álvaro", "Bob"];
+names.sort((a, b) => a.localeCompare(b));
+console.log(names); // Output: ["álvaro", "Bob", "Zara"]
+
+
+// --- MORE ARRAY METHODS (SEARCH & NON-MUTATING COPIES) ---
+
+// 33. findLast() & findLastIndex() - Search from the right without reversing
+let nums = [10, 55, 20, 80, 15];
+console.log(nums.findLast(n => n > 50));      // Output: 80
+console.log(nums.findLastIndex(n => n > 50)); // Output: 3
+
+// 34. flatMap() - Map first, then flatten one level (replaces map().flat())
+let sentences = ["hi there", "js rocks"];
+let words = sentences.flatMap(s => s.split(" "));
+console.log(words); // Output: ["hi", "there", "js", "rocks"]
+
+// 35. toSorted(), toReversed(), toSpliced(), with() - Immutable counterparts to sort/reverse/splice
+let original = [3, 1, 2];
+console.log(original.toSorted());          // Output: [1, 2, 3]
+console.log(original.toReversed());        // Output: [2, 1, 3]
+console.log(original.toSpliced(1, 1, 9)); // Output: [3, 9, 2]
+console.log(original.with(0, 99));         // Output: [99, 1, 2]
+console.log(original);                     // Output: [3, 1, 2] (unchanged)
+
+// 36. Array.isArray() - Reliable array check (typeof [] is "object")
+console.log(Array.isArray([1, 2])); // Output: true
+console.log(Array.isArray("12"));   // Output: false
+
+
+// --- OBJECT, CLONING & GROUPING UTILITIES ---
+
+// 37. Object.fromEntries() - Reverse of Object.entries() (great after filtering/mapping entries)
+let entries = [["a", 1], ["b", 2]];
+console.log(Object.fromEntries(entries)); // Output: { a: 1, b: 2 }
+
+// 38. structuredClone() - Deep copy (handles nested objects, arrays, Dates, Maps, Sets)
+let profile = { user: "Sam", meta: { tags: ["dev"] } };
+let clone = structuredClone(profile);
+clone.meta.tags.push("ts");
+console.log(profile.meta.tags); // Output: ["dev"]
+
+// 39. Object.groupBy() - Group array items by a key
+let people = [
+  { name: "Ana", dept: "eng" },
+  { name: "Ben", dept: "design" },
+  { name: "Cara", dept: "eng" }
+];
+let byDept = Object.groupBy(people, p => p.dept);
+console.log(byDept.eng.length); // Output: 2
+
+// 40. Object.freeze() / Object.seal() - Lock down object shape or values
+let config = Object.freeze({ env: "prod" });
+// config.env = "dev"; // Fails silently in sloppy mode, throws TypeError in strict mode
+
+
+// --- COLLECTIONS: SET & MAP ---
+
+// 41. Set - Deduplicate values & run set operations
+let uniqueTags = new Set(["js", "ts", "js"]);
+console.log([...uniqueTags]); // Output: ["js", "ts"]
+
+let setA = new Set([1, 2, 3]);
+let setB = new Set([2, 3, 4]);
+console.log([...setA.intersection(setB)]); // Output: [2, 3]
+console.log([...setA.union(setB)]);        // Output: [1, 2, 3, 4]
+
+// 42. Map - Key-value store supporting any key type (objects, functions, primitives)
+let cache = new Map();
+let keyObj = { id: 1 };
+cache.set(keyObj, "cachedValue");
+console.log(cache.get(keyObj)); // Output: "cachedValue"
+
+
+// --- ASYNC & PROMISE COMBINATORS ---
+
+// 43. Promise.allSettled() - Wait for all promises, even if some reject
+let results = await Promise.allSettled([
+  Promise.resolve("ok"),
+  Promise.reject(new Error("fail"))
+]);
+console.log(results.map(r => r.status)); // Output: ["fulfilled", "rejected"]
+
+// 44. Promise.any() - Resolves with the first fulfilled promise (ignores rejections unless all fail)
+let fastest = await Promise.any([
+  Promise.reject("slow error"),
+  Promise.resolve("fast win")
+]);
+console.log(fastest); // Output: "fast win"
